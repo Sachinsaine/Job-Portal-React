@@ -15,6 +15,7 @@ import { JobContextProvider } from "./context/JobContextProvider";
 import { ProtectedRoutes } from "./components/ProtectedRoutes/ProtectedRoutes";
 import CareersPage from "./components/Careers/Careers";
 import AboutPage from "./components/Apout/AboutUs";
+import { ForgotPassword } from "./components/ForgotPassword/ForgotPassword";
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
               <Route path="/" element={<Homepage />} />
               <Route path="/signin" element={<Login />} />
               <Route path="/signup" element={<Registration />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
 
               <Route element={<ProtectedRoutes />}>
                 <Route path="/dashboard" element={<Dashboard />} />

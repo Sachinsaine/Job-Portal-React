@@ -150,7 +150,7 @@ export const Login = () => {
             <div className={styles.formGroup}>
               <div className={styles.passwordHeader}>
                 <label htmlFor="password">Password</label>
-                <a href="#forgot-password">Forgot password?</a>
+                <Link to="/forgot-password">Forgot password?</Link>
               </div>
 
               <div className={styles.passwordWrapper}>
