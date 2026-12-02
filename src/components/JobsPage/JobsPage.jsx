@@ -6,6 +6,7 @@ import { FiMapPin } from "react-icons/fi";
 import { useContext, useEffect } from "react";
 import { JobContext } from "../../context/JobContext";
 import toast from "react-hot-toast";
+import Loader from "../Loader/Loader";
 // import { DeleteDialog } from "../DeleteDialog/DeleteDialog";
 
 export const JobsPage = () => {
@@ -147,7 +148,7 @@ export const JobsPage = () => {
 
       <div className={styles.jobGrid}>
         {loading ? (
-          <h1>Loading...</h1>
+          <Loader />
         ) : currentPageJobs.length === 0 ? (
           <div className={styles.emptyState}>
             <h2>No jobs found</h2>

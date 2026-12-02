@@ -13,6 +13,7 @@ import "../../../src/index.css";
 import styles from "./dashboard.module.css";
 import { JobContext } from "../../context/JobContext";
 import { Link } from "react-router-dom";
+import Loader from "../Loader/Loader";
 
 export const Dashboard = () => {
   const { loading, user, appliedJobs } = useContext(JobContext);
@@ -20,7 +21,7 @@ export const Dashboard = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   if (loading) {
-    return <h1>Loading...</h1>;
+    return <Loader />;
   }
 
   return (

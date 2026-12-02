@@ -4,6 +4,7 @@ import { JobContext } from "../../context/JobContext";
 import styles from "./myApplication.module.css";
 import { FiArrowRight, FiBriefcase } from "react-icons/fi";
 import { Link } from "react-router-dom";
+import Loader from "../Loader/Loader";
 
 export const Myapplication = () => {
   const { appliedJobs, setAppliedJobs, loading } = useContext(JobContext);
@@ -42,7 +43,7 @@ export const Myapplication = () => {
 
       {loading ? (
         <div className={styles.statusState}>
-          <p>Loading applications...</p>
+          <Loader />
         </div>
       ) : currentPageJobs.length === 0 ? (
         <div className={styles.emptyState}>
