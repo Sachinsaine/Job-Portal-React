@@ -22,6 +22,33 @@ export const Navbar = () => {
     navigate("/");
     closeMenu();
   };
+  const navLinks = [
+    {
+      id: 1,
+      name: "Home",
+      to: "/",
+    },
+    {
+      id: 2,
+      name: "Jobs",
+      to: "/jobspage",
+    },
+    {
+      id: 3,
+      name: "Applications",
+      to: "/myapplicatoins",
+    },
+    {
+      id: 4,
+      name: "Careers",
+      to: "/careers",
+    },
+    {
+      id: 5,
+      name: "About",
+      to: "/about",
+    },
+  ];
 
   return (
     <header className={styles.navbar}>
@@ -31,24 +58,19 @@ export const Navbar = () => {
         </Link>
 
         <nav className={styles.navLinks}>
-          <NavLink to="/dashboard" end>
-            Home
-          </NavLink>
-
-          <NavLink to="/jobspage">Jobs</NavLink>
-
-          <NavLink to="/myapplicatoins">Applications</NavLink>
-
-          <NavLink to="/careers">Careers</NavLink>
-          <NavLink to="/about">About</NavLink>
+          {navLinks.map((nav) => (
+            <NavLink
+              key={nav.id}
+              to={nav.to}
+              end={nav.to === "/"}
+              className={({ isActive }) => (isActive ? styles.active : "")}
+            >
+              {nav.name}
+            </NavLink>
+          ))}
         </nav>
 
         <div className={styles.navActions}>
-          {/* <Link to="/signup" className={styles.postJob}>
-            Get Started
-            <FiArrowUpRight />
-          </Link> */}
-
           {!loading &&
             (user ? (
               <button className={styles.postJob} onClick={handleLogout}>

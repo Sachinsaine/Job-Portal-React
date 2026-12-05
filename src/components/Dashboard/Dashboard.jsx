@@ -24,6 +24,8 @@ export const Dashboard = () => {
     return <Loader />;
   }
 
+  // const [currentPage, setCurrentPage] = useState(1);
+
   return (
     <div className={styles.dashboard}>
       <aside
