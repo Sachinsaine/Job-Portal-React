@@ -26,7 +26,7 @@ export const Navbar = () => {
     {
       id: 1,
       name: "Home",
-      to: "/",
+      to: "/dashboard",
     },
     {
       id: 2,
