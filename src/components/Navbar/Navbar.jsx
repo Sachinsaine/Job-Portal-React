@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
+import { FiMenu, FiX } from "react-icons/fi";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 
 import styles from "./Navbar.module.css";
@@ -115,26 +115,17 @@ export const Navbar = () => {
           <div className={styles.mobileActions}>
             {!loading &&
               (user ? (
-                <button className={styles.mobileSignIn} onClick={handleLogout}>
+                <button className={styles.postJob} onClick={handleLogout}>
                   Logout
                 </button>
               ) : (
                 <>
                   <Link
                     to="/signin"
-                    className={styles.mobileSignIn}
+                    className={styles.postJob}
                     onClick={closeMenu}
                   >
                     Sign In
-                  </Link>
-
-                  <Link
-                    to="/signup"
-                    className={styles.mobilePostJob}
-                    onClick={closeMenu}
-                  >
-                    Get Started
-                    <FiArrowUpRight />
                   </Link>
                 </>
               ))}
